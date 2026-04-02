@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alberta Crime &amp; Justice Intelligence Dashboard</title>
+  <meta name="description" content="Evidence-based analytics dashboard tracking Alberta crime severity, incident rates, and court processing lead times using Statistics Canada and Alberta Justice data." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <span class="header-title">Alberta Crime &amp; Justice Intelligence</span>
+      <span class="header-source">
+        Data: Statistics Canada &nbsp;|&nbsp; Alberta Justice &nbsp;|&nbsp; Public's Right to Know Act
+      </span>
+    </div>
+    <p class="header-subtitle">2014–2023 &nbsp;|&nbsp; Analysis prepared April 2026</p>
+  </header>
+
+  <main>
+
+    <!-- ── Section 1: Crime Severity Index ─────────────────────────────── -->
+    <section class="section" id="section-csi">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title">Crime Severity Index — Alberta vs Canada</h2>
+      </div>
+      <p class="section-insight">
+        Alberta's Crime Severity Index has consistently tracked 30–40 points above the national
+        average across the entire 2014–2023 period, peaking at 111.4 in 2022 before a modest
+        one-year decline to 108.7 in 2023. British Columbia follows a trajectory parallel to
+        Alberta's, while Ontario remains the lowest of the comparator provinces — indicating
+        that elevated severity is a western-Canada structural pattern, not an Alberta anomaly.
+      </p>
+      <div class="chart-container">
+        <canvas id="csiChart"></canvas>
+      </div>
+    </section>
+
+    <!-- ── Section 2: Violent vs Property Crime Rate ────────────────────── -->
+    <section class="section" id="section-crime-rate">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Violent &amp; Property Crime Rate — Alberta</h2>
+      </div>
+      <p class="section-insight">
+        Property crime dominates the overall burden, running roughly four times higher than
+        violent crime on a per-100,000 basis throughout the decade. Both categories share the
+        same directional pattern — a mid-period rise peaking around 2018, a pandemic-era dip
+        in 2020, and a subsequent rebound that by 2022 had surpassed pre-pandemic levels —
+        suggesting common socioeconomic drivers rather than crime-type-specific causes.
+      </p>
+      <div class="chart-container">
+        <canvas id="crimeRateChart"></canvas>
+      </div>
+    </section>
+
+    <!-- ── Section 3: Court Lead Time ───────────────────────────────────── -->
+    <section class="section" id="section-court">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Court Processing Lead Time by Region</h2>
+      </div>
+      <p class="section-insight">
+        Edmonton Urban carries the longest criminal lead time in the province — 28 weeks in
+        2022-23, seven weeks above the provincial average and six weeks longer than its own
+        2020-21 baseline. Every region recorded an increase across the three-year window,
+        indicating that post-pandemic backlog pressure is province-wide, with urban centres
+        absorbing the sharpest deterioration.
+      </p>
+      <div class="chart-container">
+        <canvas id="courtLeadChart"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="footer-sources">
+      Source: Statistics Canada Table 35-10-0026-01 (Crime Severity Index) &nbsp;|&nbsp;
+      Table 35-10-0177-01 (Incident-Based Crime Statistics) &nbsp;|&nbsp;
+      Alberta Justice Public's Right to Know Report 2022/23 — Table 7
+    </p>
+    <p class="footer-notice">
+      All data is public domain. This dashboard is for analytical and reporting purposes.
+    </p>
+  </footer>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="js/charts.js"></script>
+
+</body>
+</html>
